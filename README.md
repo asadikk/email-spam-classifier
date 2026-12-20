@@ -1,6 +1,6 @@
 # My Binary Text Classification
 
-A learning project about **classifying text with neural networks**: how to turn raw emails into sequences a model can train on, and how different architectures read them. Each email is classified as spam or ham (not spam).
+A learning project about **classifying text with neural networks**: how to turn raw emails into sequences a model can train on, and how different architectures read them. Each email is classified as spam or not spam.
 
 The same problem is approached with four TensorFlow models:
 
@@ -22,7 +22,7 @@ The vocabulary is built from the training split only. The vectorizer is part of 
 
 ## Data
 
-`emails.csv` has 5,728 emails with the columns `text` and `spam` (1 for spam, 0 for ham). Removing 33 duplicates leaves 5,695, split 80/10/10:
+`emails.csv` has 5,728 emails with the columns `text` and `spam` (1 for spam, 0 for not spam). Removing 33 duplicates leaves 5,695, split 80/10/10:
 
 | Split | Emails | Spam | Spam share |
 |---|---|---|---|
@@ -39,7 +39,7 @@ The vocabulary is built from the training split only. The vectorizer is part of 
 | `lstm` | 0.981 | 0.984 | 0.950 | 0.985 | 0.968 |
 | `gru` | 0.990 | **0.991** | 0.971 | **0.993** | **0.982** |
 | TF-IDF + logistic regression | 0.950 | 0.988 | **0.992** | 0.956 | 0.974 |
-| Always predict ham | 0.000 | 0.761 | - | 0.000 | 0.000 |
+| Always predict not spam | 0.000 | 0.761 | - | 0.000 | 0.000 |
 
 The four neural models come from `runs/results.csv`. The last two rows are reference points that were calculated separately on the same splits.
 
@@ -51,7 +51,7 @@ The four neural models come from `runs/results.csv`. The last two rows are refer
 
 ### Limitations
 
-- **Ham has giveaway words.** "vince" appears in 65% of ham and 2% of spam, and "enron" appears in 60% of ham and no spam. The models can lean on these names, so expect weaker results on other inboxes.
+- **Non-spam emails have giveaway words.** "vince" appears in 65% of non-spam emails and 2% of spam, and "enron" appears in 60% of non-spam emails and no spam. The models can lean on these names, so expect weaker results on other inboxes.
 - **Long emails are cut.** About 53% of emails have more than 200 words, and everything past the limit is ignored.
 
 ## Project structure

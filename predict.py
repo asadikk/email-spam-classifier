@@ -27,6 +27,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     for text, probability in zip(args.texts, predict(args.texts, args.model)):
-        label = 'spam' if probability >= common.threshold else 'ham'
+        label = 'spam' if probability >= common.threshold else 'not spam'
 
         print(f'{label} ({probability:.4f}): {text[:60]}')

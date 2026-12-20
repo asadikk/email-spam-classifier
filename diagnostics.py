@@ -27,7 +27,7 @@ def run_diagnostics(diag_dict):
     display = ConfusionMatrixDisplay.from_predictions(
         true_labels,
         predicted_labels,
-        display_labels=['Ham', 'Spam'],
+        display_labels=['Not Spam', 'Spam'],
         cmap='magma'
     )
 
